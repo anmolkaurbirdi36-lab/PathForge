@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en">f
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Trellis Learn{% if page %} · {{ page|title }}{% endif %}</title>
+  <title>Path Forge Learn{% if page %} · {{ page|title }}{% endif %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
   <header class="top" id="top-bar">
     <a class="brand" href="/">
       <span class="mark">TL</span>
-      Trellis <em>Learn</em>
+      Path Forge <em>Learn</em>
     </a>
     <nav>
       <a href="/" class="{{ 'on' if page=='home' }}">Studio</a>
@@ -30,7 +30,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="foot">
-    Trellis Learn &nbsp;·&nbsp; Hybrid ML ranker · NetworkX prerequisite graph · Groq optional
+    Path Forge Learn &nbsp;·&nbsp; Hybrid ML ranker · NetworkX prerequisite graph · Groq optional
   </footer>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
   <script>
