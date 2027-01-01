@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="quiz-page">
+  <p class="eyebrow">Diagnostic</p>
+  <h1>Six questions. A real starting point.</h1>
+  <p class="lede">We map your answers to a career, skill level, weekly budget, and a sequenced roadmap — no blank profile.</p>
+  <form id="quiz-form" class="quiz"></form>
+  <div id="quiz-status"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>bootQuiz();</script>
+{% endblock %}
