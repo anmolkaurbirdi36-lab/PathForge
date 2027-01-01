@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Personalized curricula, not course dumps</p>
+  <h1>Your learning path,<br>structured like a <span>trellis</span>.</h1>
+  <p class="lede">Tell us the career. We close skill gaps, order prerequisites, and pack the calendar to your real weekly hours and deadline.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="#careers">Start with a career</a>
+    <a class="btn ghost" href="/quiz">Take the quiz</a>
+    <a class="btn ghost" href="/chat">Describe it in chat</a>
+  </div>
+</section>
+
+<div class="stats" id="stats"></div>
+
+<section class="how">
+  <article>
+    <span>01</span>
+    <h3>Profile</h3>
+    <p>Career map, level, hours, and learning style — from a one-click template, a 6-question quiz, or a sentence.</p>
+  </article>
+  <article>
+    <span>02</span>
+    <h3>Rank</h3>
+    <p>9-signal hybrid score: TF-IDF similarity, career skills, skill gaps, domain, level, style, time, popularity, and your feedback.</p>
+  </article>
+  <article>
+    <span>03</span>
+    <h3>Sequence</h3>
+    <p>Missing prerequisites are injected automatically. NetworkX sorts the graph. Hours pack to your deadline.</p>
+  </article>
+</section>
+
+<section id="careers">
+  <div class="section-head">
+    <h2>Pick a destination</h2>
+    <p>One click builds a full profile and a balanced roadmap.</p>
+  </div>
+  <div class="career-grid" id="career-grid"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>bootHome();</script>
+{% endblock %}
