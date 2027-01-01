@@ -72,7 +72,7 @@ async function bootHome() {
   const goal = s.profile?.goals?.[0]?.title || "—";
   stats.innerHTML = [
     ["Catalog", s.catalog_size + " items"],
-    ["Engine", s.llm ? "Trellis + Groq" : "Trellis ML"],
+    ["Engine", s.llm ? "Path Forge + Groq" : "Path Forge ML"],
     ["Skills unlocked", skills || "—"],
     ["Calendar", s.path ? weeks : "No path yet"],
     s.streak > 0 ? ["🔥 Streak", s.streak + (s.streak === 1 ? " day" : " days")] : null,
