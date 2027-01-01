@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trellis Learn{% if page %} · {{ page|title }}{% endif %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="top" id="top-bar">
+    <a class="brand" href="/">
+      <span class="mark">TL</span>
+      Trellis <em>Learn</em>
+    </a>
+    <nav>
+      <a href="/" class="{{ 'on' if page=='home' }}">Studio</a>
+      <a href="/quiz" class="{{ 'on' if page=='quiz' }}">Quiz</a>
+      <a href="/chat" class="{{ 'on' if page=='chat' }}">Coach</a>
+      <a href="/path" class="{{ 'on' if page=='path' }}">Roadmap</a>
+      <a href="/compare" class="{{ 'on' if page=='compare' }}">Compare</a>
+      <a href="/dashboard" class="{{ 'on' if page=='dashboard' }}">Progress</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    Trellis Learn &nbsp;·&nbsp; Hybrid ML ranker · NetworkX prerequisite graph · Groq optional
+  </footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    // Add scrolled class to nav for shadow
+    window.addEventListener('scroll', () => {
+      document.getElementById('top-bar').classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
