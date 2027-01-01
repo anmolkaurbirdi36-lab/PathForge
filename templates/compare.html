@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">Compare</p>
+<h1>Same goal. Three lives.</h1>
+<p class="lede">Fast-track if the calendar is tight. Deep if you want full coverage. Balanced is the default.</p>
+<div style="margin:1.5rem 0">
+  <button class="btn primary" id="compute">Compute all three paths</button>
+</div>
+<div class="variant-grid" id="variants"></div>
+<div class="panel chart-wrap" style="margin-top:1.5rem">
+  <h3 style="margin-bottom:1rem">Intensity comparison</h3>
+  <canvas id="compare-chart"></canvas>
+</div>
+<section class="weights" style="margin-top:2.5rem">
+  <div class="section-head">
+    <h2>How the ranker scores items</h2>
+    <p>Every recommendation is a weighted sum of 9 signals — no black box.</p>
+  </div>
+  <table class="grid">
+    <thead>
+      <tr><th>Signal</th><th>Weight</th><th>What it captures</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Content (TF-IDF)</td><td><strong>24%</strong></td><td>Goal language vs course description similarity</td></tr>
+      <tr><td>Career skills</td><td><strong>18%</strong></td><td>Role-specific required skill map coverage</td></tr>
+      <tr><td>Skill gap</td><td><strong>16%</strong></td><td>Skills this item teaches that you don't have yet</td></tr>
+      <tr><td>Domain</td><td><strong>16%</strong></td><td>Data Science / Web / Cloud / AI alignment</td></tr>
+      <tr><td>Level fit</td><td><strong>10%</strong></td><td>Beginner → intermediate → advanced progression</td></tr>
+      <tr><td>Style</td><td><strong>6%</strong></td><td>Hands-on / video / reading preference match</td></tr>
+      <tr><td>Time</td><td><strong>5%</strong></td><td>Item duration vs your weekly hours budget</td></tr>
+      <tr><td>Popularity</td><td><strong>3%</strong></td><td>Community engagement quality signal</td></tr>
+      <tr><td>Feedback</td><td><strong>2%</strong></td><td>Your 👍 👎 adaptive re-ranking</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>bootCompare();</script>
+{% endblock %}
