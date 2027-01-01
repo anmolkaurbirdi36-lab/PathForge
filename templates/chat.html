@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="split">
+  <div>
+    <p class="eyebrow">Coach</p>
+    <h1>Talk like a human.<br>Leave with a plan.</h1>
+    <div class="chat-log" id="chat-log"></div>
+    <form class="composer" id="chat-form">
+      <input id="chat-input" autocomplete="off"
+        placeholder="I know Python and want to become a data scientist in 6 months…" />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <div class="chips" id="prompts"></div>
+  </div>
+  <aside class="panel" style="position:sticky;top:5rem">
+    <h3>Constraints</h3>
+    <label>
+      Your name
+      <input id="p-name" placeholder="Learner" />
+    </label>
+    <label>
+      Skill level
+      <select id="p-level">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <label>
+      Hours / week &nbsp; <b id="p-hours-val" style="color:var(--accent)">10</b>
+      <input id="p-hours" type="range" min="3" max="30" style="width:100%;accent-color:var(--accent)" />
+    </label>
+    <label>
+      Learning style
+      <select id="p-style">
+        <option value="hands-on">🔨 Hands-on (build projects)</option>
+        <option value="video">🎥 Video (watch first)</option>
+        <option value="reading">📖 Reading (docs & theory)</option>
+      </select>
+    </label>
+    <button class="btn primary" id="save-profile" type="button" style="width:100%;justify-content:center;margin-top:0.5rem">
+      Save &amp; rebuild path
+    </button>
+    <p class="hint" style="margin-top:0.6rem">These settings override chat guesses so your calendar stays accurate.</p>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>bootChat();</script>
+{% endblock %}
